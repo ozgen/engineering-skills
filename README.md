@@ -106,3 +106,7 @@ Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code r
 ## Validation status
 
 All eight skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending.
+
+## License
+
+Licensed under the [MIT License](LICENSE). Existing third-party copyright and license notices are preserved; see [THIRD_PARTY.md](THIRD_PARTY.md).
