@@ -14,6 +14,8 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | [document-it](skills/document-it/SKILL.md) | Create or update verified project documentation and concise comments or docstrings, following existing conventions. |
 | [design-it](skills/design-it/SKILL.md) | Propose architecture using DDD for business domains, compare tradeoffs, and recommend a design grounded in project constraints. |
 | [visualize-it](skills/visualize-it/SKILL.md) | Create focused architecture, DDD context, sequence, data-flow, deployment, or design-comparison diagrams. |
+| [explain-it](skills/explain-it/SKILL.md) | Explain a topic in plain language with context, defined jargon, and a concrete example, including requests to explain it for dummies. |
+| [teach-it](skills/teach-it/SKILL.md) | Build understanding through short lessons, focused exercises, feedback, and an adaptive learning path. |
 
 The review guidance covers Go, Java, Kotlin, Rust, C, TypeScript, JavaScript, Swift, Terraform, and Helm or Kubernetes. It also includes focused questions informed by Clean Code, Domain-Driven Design, Designing Data-Intensive Applications, Software Architecture: The Hard Parts, and Release It! Source links appear in the reference files.
 
@@ -24,7 +26,7 @@ The skills use Markdown and YAML files. They need no bundled executable scripts 
 In Codex, provide this repository's GitHub URL and ask:
 
 ```text
-$skill-installer Install skills/refine-it, skills/review-pr, skills/wait-what, skills/document-it, skills/design-it, and skills/visualize-it from https://github.com/ozgen/engineering-skills
+$skill-installer Install all skills in the skills/ directory from https://github.com/ozgen/engineering-skills
 ```
 
 For a private repository, authenticate on that laptop with a GitHub account that has access. The installer will report an existing skill rather than overwrite it.
@@ -79,6 +81,18 @@ $visualize-it Draw a DDD context map and sequence diagram for the proposed desig
 
 The diagram distinguishes current structure, proposed elements, and unknowns. It uses existing project conventions or a focused Mermaid diagram and reports whether rendering was actually checked.
 
+```text
+$explain-it Explain eventual consistency for dummies, with a simple example.
+```
+
+Use this for a plain-language explanation of a topic. It answers directly without requiring a quiz. `wait-what` remains available to re-explain a confusing message from the current conversation.
+
+```text
+$teach-it Teach me how to choose aggregate boundaries in DDD through short lessons and exercises.
+```
+
+Use this for guided learning with practice and feedback. It adapts to your pace and does not create lesson files or change project code unless requested.
+
 ## Edit and update
 
 Edit the relevant `SKILL.md` or reference file here, commit the change, and push it. On each laptop, update the checkout and copy the changed skill folders into the installation directory after checking for local edits. Repository copies and installed copies are separate; pushing a change does not automatically update an installation.
@@ -91,4 +105,4 @@ Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code r
 
 ## Validation status
 
-All six skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending.
+All eight skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending.
