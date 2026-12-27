@@ -35,6 +35,8 @@ For code clarity, responsibilities, domain logic, persistence, distributed inter
 
 ## Review behavior and integration
 
+Read [defensive-review.md](references/defensive-review.md) for affected input boundaries, error behavior, authorization, security defaults, resource limits and state mutations. Apply fail-fast and fail-secure principles proportionately; do not treat every absent guard as a defect. Use the separate `secure-it` skill for a dedicated application-security review or remediation if requested.
+
 1. Establish the intended behavior from the request and its requirements. Separate unknown requirements from demonstrated defects. Ask only if the missing information blocks the review; continue reviewing independent areas. Use [review-evidence.md](references/review-evidence.md) to check requirement coverage, repository standards, scope, and test quality as distinct questions.
 2. Trace changed paths through callers, dependencies, and tests. Investigate applicable concerns: correctness, domain invariants, compatibility, data integrity, defensive security, concurrency, resource lifecycle, performance, and production behavior.
 3. Check connections across changed layers: serialized fields, configuration names and defaults, database schemas, API consumers, deployment values, ports, credentials references, and version compatibility. Do not review each language in isolation.
