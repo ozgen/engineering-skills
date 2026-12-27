@@ -4,7 +4,7 @@ Selected guidance was adapted from pinned upstream files. This repository does n
 
 | Source | Pinned commit | Adaptation |
 | --- | --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) | `688f28b1fffc493a91d0d92f4a41ec1a8a853194` | Dependency-aware discussion rounds from `grilling`; requirements-versus-standards review from `code-review`; test-evidence questions from `tdd`. |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) | `688f28b1fffc493a91d0d92f4a41ec1a8a853194` | Dependency-aware discussion rounds from `grilling`; requirements-versus-standards review from `code-review`; test-evidence questions from `tdd`; the opening clarification instruction and invocation policy from `wait-what`. |
 | [microsoft/vscode](https://github.com/microsoft/vscode/tree/8234b3c8f7582ecdf78bc817d85df5e9ff373cab) | `8234b3c8f7582ecdf78bc817d85df5e9ff373cab` | Change-scope checks and concrete finding evidence from `.github/skills/code-review/SKILL.md`. |
 
 ## Included notices
@@ -12,10 +12,13 @@ Selected guidance was adapted from pinned upstream files. This repository does n
 - [Matt Pocock notice in refine-it](skills/refine-it/licenses/mattpocock-skills-MIT.txt)
 - [Matt Pocock notice in review-pr](skills/review-pr/licenses/mattpocock-skills-MIT.txt)
 - [Microsoft notice in review-pr](skills/review-pr/licenses/vscode-MIT.txt)
+- [Matt Pocock notice in wait-what](skills/wait-what/licenses/mattpocock-skills-MIT.txt)
 
 ## Adaptation boundaries
 
 The custom skills retain the requested workflows: discussion followed by a prompt and plan; GitHub review with separate defect, design, and style feedback. They use relevant repository conventions and preserve the user's global rules.
+
+`wait-what` retains its upstream opening instruction and explicit-only policy. Local additions clarify target selection, behavior without a glossary, examples, accuracy, and scope. The Claude-specific `disable-model-invocation` frontmatter field is represented by the upstream `allow_implicit_invocation: false` setting in `agents/openai.yaml` for Codex.
 
 They do not inherit mandatory exhaustive interviews, parallel agents, tracker setup, automatic commits, or VS Code-specific instructions from upstream.
 
