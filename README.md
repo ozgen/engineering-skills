@@ -1,0 +1,66 @@
+# Engineering Skills
+
+Personal engineering workflows for Codex. The skills follow applicable global and repository instructions and load focused references as needed.
+
+Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skills).
+
+## Skills
+
+| Skill | Purpose |
+| --- | --- |
+| [idea-to-prompt](skills/idea-to-prompt/SKILL.md) | Discuss an engineering idea, resolve decisions, and produce an implementation prompt and an ordered plan. |
+| [review-pr](skills/review-pr/SKILL.md) | Review GitHub PRs or local changes with separate defect, design, and style feedback. |
+
+The review guidance covers Go, Java, Kotlin, Rust, C, TypeScript, JavaScript, Swift, Terraform, and Helm or Kubernetes. It also includes focused questions informed by Clean Code, Domain-Driven Design, Designing Data-Intensive Applications, Software Architecture: The Hard Parts, and Release It! Source links appear in the reference files.
+
+The skills use Markdown and YAML files. They need no bundled executable scripts or additional runtime packages. Reviewing private PRs requires access to the relevant repository through a GitHub connector, an authenticated GitHub CLI, or a supplied diff.
+
+## Install on another laptop
+
+In Codex, provide this repository's GitHub URL and ask:
+
+```text
+$skill-installer Install skills/idea-to-prompt and skills/review-pr from https://github.com/ozgen/engineering-skills
+```
+
+For a private repository, authenticate on that laptop with a GitHub account that has access. The installer will report an existing skill rather than overwrite it.
+
+Alternatively, clone the repository and copy each skill folder, including its `references/` and `agents/` contents, into your user-level Codex skills directory (`$CODEX_HOME/skills`, or `~/.codex/skills` when `CODEX_HOME` is unset). Check for an existing folder of the same name before copying.
+
+The installed skills should be available on the next turn. If they do not appear, restart Codex.
+
+## Global engineering rules
+
+[global/AGENTS.md](global/AGENTS.md) contains the personal engineering rules copied from the author's existing `~/.codex/AGENTS.md` content.
+
+On another laptop, review its existing `~/.codex/AGENTS.md` first. If it does not exist, copy `global/AGENTS.md` there. If it already exists, merge the relevant rules after reviewing any local rules and symlink target. Do not replace an existing configuration blindly.
+
+The skills installer installs skill directories only; it does not install these global rules automatically. Keep company and project instructions applicable in their own environments.
+
+## Use
+
+```text
+$idea-to-prompt Let's discuss a change to the order retry workflow.
+```
+
+Discuss the requirements, then ask to finalize the implementation prompt and step-by-step plan. The skill does not start implementation.
+
+```text
+$review-pr Review this GitHub PR: followed by the PR URL
+```
+
+The review returns feedback in the conversation. Posting comments, changing code, approving, or merging requires a separate explicit request.
+
+## Edit and update
+
+Edit the relevant `SKILL.md` or reference file here, commit the change, and push it. On each laptop, update the checkout and copy the changed skill folders into the installation directory after checking for local edits. Repository copies and installed copies are separate; pushing a change does not automatically update an installation.
+
+Keep global coding rules in the existing instruction files. These skills add task-specific workflows rather than replace those rules.
+
+## Upstream adaptations
+
+Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code review skill. See [THIRD_PARTY.md](THIRD_PARTY.md) for pinned sources, adaptation details, and links to the license notices bundled with each installable skill.
+
+## Validation status
+
+Both skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral review against a real PR or implementation-planning task is still pending.
