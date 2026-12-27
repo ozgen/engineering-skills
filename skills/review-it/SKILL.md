@@ -1,6 +1,6 @@
 ---
 name: review-it
-description: Review GitHub pull requests or local changes with separate defect, design, and style feedback. Select focused guidance for Go, Java, Rust, C, TypeScript, JavaScript, Swift, Kotlin, Terraform, and Helm or Kubernetes changes.
+description: Review GitHub pull requests or local changes with separate defect, design, and style feedback and useful, naturally worded review comments at verified file and line locations. Select focused guidance for Go, Java, Rust, C, TypeScript, JavaScript, Swift, Kotlin, Terraform, and Helm or Kubernetes changes.
 ---
 
 # Review It
@@ -76,6 +76,14 @@ Use the repository's naming, formatting, documentation, and idiom conventions. C
 - State confirmed problems directly. Ask a question when a requirement or behavior is genuinely uncertain; do not disguise every finding as "Could you consider...". Label optional suggestions clearly and keep the tone respectful.
 - Preserve evidence and uncertainty. Natural wording must not invent personal experience, test execution, team agreement, or confidence. Do not add slang, deliberate mistakes, or filler to make feedback sound human.
 
+## Suggest comments where useful
+
+- Review the changes before drafting comments. Suggest a paste-ready comment when a finding warrants author action or a clarification would resolve a material uncertainty. Do not turn every observation into a comment or invent findings to produce feedback.
+- Give each inline suggestion an exact `path:line` or the smallest useful line range, verified against the reviewed snapshot. For a GitHub PR, anchor it to a line in the diff and identify the head/new side or, for deleted code, the base/old side. Include a pinned source link when available. Do not guess line numbers or attach a comment to an unrelated line.
+- If a concern applies to the whole change and has no meaningful inline location, label it a **General review comment** instead of inventing an anchor. Relevant source locations can still support the explanation.
+- Put **Suggested comment** beside the relevant finding, with the copyable wording in a blockquote or clearly separated paragraph. Keep priority, category, location, and extended supporting evidence outside the comment body. Avoid repeating the full finding and comment in separate sections.
+- Keep the comment to a short, natural paragraph by default: describe the concrete issue and impact, then a focused correction or genuine question when useful. Follow the natural reviewer-note guidance above. If no comments are warranted, say so explicitly.
+
 ## Return the review
 
 Start with the PR identifier, reviewed SHA, comparison base, and a concise change summary. Then provide:
@@ -85,7 +93,7 @@ Start with the PR identifier, reviewed SHA, comparison base, and a concise chang
 3. **Style feedback**, grounded in the project's conventions.
 4. **Open questions and verification**, including checks run, missing access or context, and coverage limitations.
 
-Say explicitly when a category has no findings. Do not manufacture feedback to fill categories. End with a brief readiness assessment tied to the findings and unresolved evidence; this is advice, not a GitHub approval. Do not claim the change is defect-free because no findings were confirmed.
+Include useful suggested comments with their findings and verified locations. Say explicitly when a category has no findings. Do not manufacture feedback to fill categories. End with a brief readiness assessment tied to the findings and unresolved evidence; this is advice, not a GitHub approval. Do not claim the change is defect-free because no findings were confirmed.
 
 ## Attribution
 

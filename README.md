@@ -63,7 +63,7 @@ $review-it Review this GitHub PR: followed by the PR URL
 
 The review returns feedback in the conversation. Posting comments, changing code, approving, or merging requires a separate explicit request.
 
-Reviewer notes use concise, natural language grounded in the specific change, without canned praise or long generic explanations.
+When useful, the review includes paste-ready comments with verified file and line locations. Comments use concise, natural language grounded in the specific change, without canned praise or long generic explanations. Concerns without a meaningful inline location are labeled as general review comments.
 
 ```text
 $wait-what Explain that last part with a small example.
