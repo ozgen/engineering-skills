@@ -69,6 +69,13 @@ Do not prescribe a pattern because a book names it or redesign unrelated code. I
 
 Use the repository's naming, formatting, documentation, and idiom conventions. Cite the applicable rule or consistent nearby pattern. Clearly label personal preferences as optional, and omit them unless they improve clarity. Group repetitive issues. Reference existing formatter or linter output instead of repeating every mechanically detected violation. Do not turn formatting preferences into correctness findings.
 
+## Write natural reviewer notes
+
+- Write like a colleague discussing this specific change. Use short, direct sentences and the project's terminology. Avoid canned openings, generic praise, repeated templates, and long explanations of familiar concepts.
+- Explain the triggering situation, what goes wrong, and why it matters. Include only the context needed to understand the finding and a focused correction. Keep supporting investigation in the review report when a suggested inline comment would become too long.
+- State confirmed problems directly. Ask a question when a requirement or behavior is genuinely uncertain; do not disguise every finding as "Could you consider...". Label optional suggestions clearly and keep the tone respectful.
+- Preserve evidence and uncertainty. Natural wording must not invent personal experience, test execution, team agreement, or confidence. Do not add slang, deliberate mistakes, or filler to make feedback sound human.
+
 ## Return the review
 
 Start with the PR identifier, reviewed SHA, comparison base, and a concise change summary. Then provide:

@@ -21,6 +21,7 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | [ticket-it](skills/ticket-it/SKILL.md) | Draft simple Jira or GitHub issue titles and descriptions, with acceptance criteria only when useful or requested. |
 | [eval-it](skills/eval-it/SKILL.md) | Validate whether an issue still exists or a PR delivers its description and linked requirements, with code and test evidence. |
 | [log-it](skills/log-it/SKILL.md) | Add focused diagnostic logs, including appropriate warnings, using existing project conventions and native C/GLib checks when relevant. |
+| [tell-it](skills/tell-it/SKILL.md) | Explain a problem or update to a team or specified audience in a natural, concise message, ready for Slack by default. |
 
 The review guidance covers Go, Java, Kotlin, Rust, C, TypeScript, JavaScript, Swift, Terraform, and Helm or Kubernetes. It also includes focused questions informed by Clean Code, Domain-Driven Design, Designing Data-Intensive Applications, Software Architecture: The Hard Parts, and Release It! Source links appear in the reference files.
 
@@ -61,6 +62,8 @@ $review-it Review this GitHub PR: followed by the PR URL
 ```
 
 The review returns feedback in the conversation. Posting comments, changing code, approving, or merging requires a separate explicit request.
+
+Reviewer notes use concise, natural language grounded in the specific change, without canned praise or long generic explanations.
 
 ```text
 $wait-what Explain that last part with a small example.
@@ -134,6 +137,12 @@ $log-it Add targeted diagnostic logs around this failure. Use warnings where app
 
 Use this in the relevant source checkout, such as gvmd, with the symptom or code path to investigate. It inspects the existing logger and configuration, uses safe context fields, and checks C or GLib logging constraints where relevant. It does not blanket the code with warnings or deploy the instrumented build automatically.
 
+```text
+$tell-it Explain this SQL session problem to the backend team. Keep it natural and ready to paste into Slack, with the impact and next step.
+```
+
+Specify another audience or channel in the prompt when needed. The skill returns one message by default, preserves uncertainty, and does not send anything automatically.
+
 ## Edit and update
 
 Edit the relevant `SKILL.md` or reference file here, commit the change, and push it. On each laptop, update the checkout and copy the changed skill folders into the installation directory after checking for local edits. Repository copies and installed copies are separate; pushing a change does not automatically update an installation.
@@ -146,7 +155,7 @@ Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code r
 
 ## Validation status
 
-All thirteen skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
+All fourteen skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. The first `eval-it` and `review-it` trial inspected gvmd PR #3274 without posting feedback; runtime verification of that PR was unavailable. Other behavioral trials are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
 
 ## License
 
