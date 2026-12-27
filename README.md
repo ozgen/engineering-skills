@@ -16,6 +16,8 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | [visualize-it](skills/visualize-it/SKILL.md) | Create focused architecture, DDD context, sequence, data-flow, deployment, or design-comparison diagrams. |
 | [explain-it](skills/explain-it/SKILL.md) | Explain a topic in plain language with context, defined jargon, and a concrete example, including requests to explain it for dummies. |
 | [teach-it](skills/teach-it/SKILL.md) | Build understanding through short lessons, focused exercises, feedback, and an adaptive learning path. |
+| [draw-it](skills/draw-it/SKILL.md) | Draw a supplied design as an editable Excalidraw scene, using an available integration or a local `.excalidraw` file. |
+| [simplify-it](skills/simplify-it/SKILL.md) | Shorten verbose docs, comments, explanations, or requested code while preserving meaning, required detail, and behavior. |
 
 The review guidance covers Go, Java, Kotlin, Rust, C, TypeScript, JavaScript, Swift, Terraform, and Helm or Kubernetes. It also includes focused questions informed by Clean Code, Domain-Driven Design, Designing Data-Intensive Applications, Software Architecture: The Hard Parts, and Release It! Source links appear in the reference files.
 
@@ -93,6 +95,18 @@ $teach-it Teach me how to choose aggregate boundaries in DDD through short lesso
 
 Use this for guided learning with practice and feedback. It adapts to your pace and does not create lesson files or change project code unless requested.
 
+```text
+$draw-it Draw the proposed architecture as an editable Excalidraw file.
+```
+
+Use `draw-it` when the output should be editable in Excalidraw. It can create a local `.excalidraw` file without an integration, account, or bundled runtime dependency. Open or import the generated file in Excalidraw. Live canvas editing requires an available integration; previews require an appropriate renderer. Structural checks are reported separately from visual verification.
+
+```text
+$simplify-it Simplify the newly written docs and shorten repetitive comments.
+```
+
+The simplification targets the requested material. It preserves required information, contracts, attribution, and code behavior. It does not interpret cleanup as permission for unrelated file deletion or architectural changes.
+
 ## Edit and update
 
 Edit the relevant `SKILL.md` or reference file here, commit the change, and push it. On each laptop, update the checkout and copy the changed skill folders into the installation directory after checking for local edits. Repository copies and installed copies are separate; pushing a change does not automatically update an installation.
@@ -105,7 +119,7 @@ Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code r
 
 ## Validation status
 
-All eight skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending.
+All ten skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
 
 ## License
 
