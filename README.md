@@ -20,6 +20,7 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | [simplify-it](skills/simplify-it/SKILL.md) | Shorten verbose docs, comments, explanations, or requested code while preserving meaning, required detail, and behavior. |
 | [ticket-it](skills/ticket-it/SKILL.md) | Draft simple Jira or GitHub issue titles and descriptions, with acceptance criteria only when useful or requested. |
 | [eval-it](skills/eval-it/SKILL.md) | Validate whether an issue still exists or a PR delivers its description and linked requirements, with code and test evidence. |
+| [log-it](skills/log-it/SKILL.md) | Add focused diagnostic logs, including appropriate warnings, using existing project conventions and native C/GLib checks when relevant. |
 
 The review guidance covers Go, Java, Kotlin, Rust, C, TypeScript, JavaScript, Swift, Terraform, and Helm or Kubernetes. It also includes focused questions informed by Clean Code, Domain-Driven Design, Designing Data-Intensive Applications, Software Architecture: The Hard Parts, and Release It! Source links appear in the reference files.
 
@@ -127,6 +128,12 @@ $eval-it Check whether PR #42 in this repository implements its description and 
 
 For PRs, the assessment maps the stated claims to implementation and test evidence, identifies missing or contradictory behavior and unexplained scope changes, and states what was actually verified. It does not approve or merge the PR automatically. Use `review-it` for the broader defect, design, and style review.
 
+```text
+$log-it Add targeted diagnostic logs around this failure. Use warnings where appropriate and preserve behavior.
+```
+
+Use this in the relevant source checkout, such as gvmd, with the symptom or code path to investigate. It inspects the existing logger and configuration, uses safe context fields, and checks C or GLib logging constraints where relevant. It does not blanket the code with warnings or deploy the instrumented build automatically.
+
 ## Edit and update
 
 Edit the relevant `SKILL.md` or reference file here, commit the change, and push it. On each laptop, update the checkout and copy the changed skill folders into the installation directory after checking for local edits. Repository copies and installed copies are separate; pushing a change does not automatically update an installation.
@@ -139,7 +146,7 @@ Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code r
 
 ## Validation status
 
-All twelve skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
+All thirteen skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
 
 ## License
 
