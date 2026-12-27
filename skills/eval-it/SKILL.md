@@ -1,11 +1,20 @@
 ---
 name: eval-it
-description: Evaluate a GitHub or Jira issue against the actual code, requirements, version, and reproduction evidence to determine whether the reported problem or gap still exists. Use for validating issue reports, not writing tickets or reviewing a PR diff.
+description: Validate whether a GitHub or Jira issue still exists, or whether a GitHub PR implements its description and linked requirements. Compare claims with the actual code, version, tests, and reproduction evidence, with explicit uncertainty.
 ---
 
 # Eval It
 
-Check whether the issue describes a real problem or missing capability in the evaluated version. Follow applicable global and repository rules. Base the conclusion on evidence, and distinguish observed behavior from code-based inference and unknowns.
+Check whether an issue describes a real problem or missing capability, or whether a PR delivers what its description claims. Follow applicable global and repository rules. Base the conclusion on evidence, and distinguish observed behavior from code-based inference and unknowns.
+
+## Choose the evaluation
+
+Use the supplied target type or tracker metadata to distinguish an issue from a PR. If a number is ambiguous, ask for the target rather than guessing.
+
+- **Issue:** Follow the issue-validation workflow below.
+- **PR:** Follow [pr-validation.md](references/pr-validation.md). Evaluate description and requirement coverage rather than applying the issue-specific verdicts below.
+
+Keep the assessment read-only unless another action is explicitly requested. Do not fix code, change the user's working branch, post feedback, approve or merge a PR, close an issue, or change tracker fields merely to evaluate a claim. Before explicitly requested PR feedback is published, verify that the head SHA still matches the evaluated snapshot and update the assessment if needed.
 
 ## Resolve the issue and version
 
@@ -45,4 +54,4 @@ Keep the assessment proportional to the issue. Evaluation does not authorize fix
 
 ## Attribution
 
-The focused feedback-loop and matching-reproducer guidance adapts selected ideas from [Matt Pocock's diagnosing-bugs skill](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/diagnosing-bugs/SKILL.md), copyright (c) 2026 Matt Pocock. Its [MIT notice](licenses/mattpocock-skills-MIT.txt) is bundled. This custom workflow evaluates issues without inheriting mandatory hypothesis counts, instrumentation, fixes, or tracker mutations.
+The focused feedback-loop and matching-reproducer guidance adapts selected ideas from [Matt Pocock's diagnosing-bugs skill](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/diagnosing-bugs/SKILL.md). PR requirement coverage adapts the spec-focused questions from its [code-review skill](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/code-review/SKILL.md). Copyright (c) 2026 Matt Pocock; its [MIT notice](licenses/mattpocock-skills-MIT.txt) is bundled. This custom workflow does not inherit mandatory hypothesis counts, instrumentation, parallel agents, fixes, or tracker mutations.

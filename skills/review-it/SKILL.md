@@ -1,9 +1,9 @@
 ---
-name: review-pr
+name: review-it
 description: Review GitHub pull requests or local changes with separate defect, design, and style feedback. Select focused guidance for Go, Java, Rust, C, TypeScript, JavaScript, Swift, Kotlin, Terraform, and Helm or Kubernetes changes.
 ---
 
-# Review PR
+# Review It
 
 Review the change with evidence from its intent, complete diff, relevant surrounding code, consumers, and tests. Return defects, design feedback, and style feedback separately. Follow applicable global and repository rules.
 

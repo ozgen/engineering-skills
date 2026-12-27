@@ -9,7 +9,7 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | Skill | Purpose |
 | --- | --- |
 | [refine-it](skills/refine-it/SKILL.md) | Discuss an engineering idea, resolve decisions, and produce an implementation prompt and an ordered plan. |
-| [review-pr](skills/review-pr/SKILL.md) | Review GitHub PRs or local changes with separate defect, design, and style feedback. |
+| [review-it](skills/review-it/SKILL.md) | Review GitHub PRs or local changes with separate defect, design, and style feedback. |
 | [wait-what](skills/wait-what/SKILL.md) | Re-explain a confusing message with missing context, plain language, and a concrete example when useful. |
 | [document-it](skills/document-it/SKILL.md) | Create or update verified project documentation and concise comments or docstrings, following existing conventions. |
 | [design-it](skills/design-it/SKILL.md) | Propose architecture using DDD for business domains, compare tradeoffs, and recommend a design grounded in project constraints. |
@@ -19,7 +19,7 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | [draw-it](skills/draw-it/SKILL.md) | Draw a supplied design as an editable Excalidraw scene, using an available integration or a local `.excalidraw` file. |
 | [simplify-it](skills/simplify-it/SKILL.md) | Shorten verbose docs, comments, explanations, or requested code while preserving meaning, required detail, and behavior. |
 | [ticket-it](skills/ticket-it/SKILL.md) | Draft simple Jira or GitHub issue titles and descriptions, with acceptance criteria only when useful or requested. |
-| [eval-it](skills/eval-it/SKILL.md) | Check whether a reported issue still exists in the evaluated version, distinguishing confirmed behavior, code evidence, existing fixes, and uncertainty. |
+| [eval-it](skills/eval-it/SKILL.md) | Validate whether an issue still exists or a PR delivers its description and linked requirements, with code and test evidence. |
 
 The review guidance covers Go, Java, Kotlin, Rust, C, TypeScript, JavaScript, Swift, Terraform, and Helm or Kubernetes. It also includes focused questions informed by Clean Code, Domain-Driven Design, Designing Data-Intensive Applications, Software Architecture: The Hard Parts, and Release It! Source links appear in the reference files.
 
@@ -56,7 +56,7 @@ $refine-it Let's discuss a change to the order retry workflow.
 Discuss the requirements, then ask to finalize the implementation prompt and step-by-step plan. The skill does not start implementation.
 
 ```text
-$review-pr Review this GitHub PR: followed by the PR URL
+$review-it Review this GitHub PR: followed by the PR URL
 ```
 
 The review returns feedback in the conversation. Posting comments, changing code, approving, or merging requires a separate explicit request.
@@ -120,6 +120,12 @@ $eval-it Evaluate issue #42 in this repository. Check whether it still exists an
 ```
 
 Supply a GitHub issue URL or number with repository context, a Jira key with project context, or the issue text. The assessment identifies the evaluated revision and distinguishes reproduced failures, code-based support, already addressed reports, unsuccessful reproduction, and missing evidence. It does not fix or close the issue automatically.
+
+```text
+$eval-it Check whether PR #42 in this repository implements its description and linked issue.
+```
+
+For PRs, the assessment maps the stated claims to implementation and test evidence, identifies missing or contradictory behavior and unexplained scope changes, and states what was actually verified. It does not approve or merge the PR automatically. Use `review-it` for the broader defect, design, and style review.
 
 ## Edit and update
 

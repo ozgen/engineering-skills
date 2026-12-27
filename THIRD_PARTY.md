@@ -10,8 +10,8 @@ Selected guidance was adapted from pinned upstream files. This repository does n
 ## Included notices
 
 - [Matt Pocock notice in refine-it](skills/refine-it/licenses/mattpocock-skills-MIT.txt)
-- [Matt Pocock notice in review-pr](skills/review-pr/licenses/mattpocock-skills-MIT.txt)
-- [Microsoft notice in review-pr](skills/review-pr/licenses/vscode-MIT.txt)
+- [Matt Pocock notice in review-it](skills/review-it/licenses/mattpocock-skills-MIT.txt)
+- [Microsoft notice in review-it](skills/review-it/licenses/vscode-MIT.txt)
 - [Matt Pocock notice in wait-what](skills/wait-what/licenses/mattpocock-skills-MIT.txt)
 - [Matt Pocock notice in design-it](skills/design-it/licenses/mattpocock-skills-MIT.txt)
 - [Matt Pocock notice in teach-it](skills/teach-it/licenses/mattpocock-skills-MIT.txt)
@@ -27,7 +27,7 @@ The custom skills retain the requested workflows: discussion followed by a promp
 
 `teach-it` adapts goal-oriented teaching, manageable lesson units, practice, feedback, and revisiting earlier material. It uses the conversation by default and does not inherit mandatory HTML lessons, a persistent learner workspace, community routing, or the upstream invocation configuration. `explain-it` is a custom workflow for direct plain-language explanations.
 
-`eval-it` adapts focused feedback-loop and matching-reproducer guidance from `diagnosing-bugs` for issue validation. It does not inherit mandatory hypotheses, instrumentation, implementation changes, or automatic issue updates. `ticket-it` is a custom workflow for concise titles, descriptions, and optional acceptance criteria.
+`eval-it` adapts focused feedback-loop and matching-reproducer guidance from `diagnosing-bugs` for issue validation, and requirement-coverage questions from `code-review` for checking a PR against its description. It does not inherit mandatory hypotheses, instrumentation, parallel reviewers, implementation changes, or automatic tracker updates. `ticket-it` is a custom workflow for concise titles, descriptions, and optional acceptance criteria.
 
 They do not inherit mandatory exhaustive interviews, parallel agents, tracker setup, automatic commits, or VS Code-specific instructions from upstream.
 
