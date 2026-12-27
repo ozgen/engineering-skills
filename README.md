@@ -11,6 +11,7 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | [refine-it](skills/refine-it/SKILL.md) | Discuss an engineering idea, resolve decisions, and produce an implementation prompt and an ordered plan. |
 | [review-pr](skills/review-pr/SKILL.md) | Review GitHub PRs or local changes with separate defect, design, and style feedback. |
 | [wait-what](skills/wait-what/SKILL.md) | Re-explain a confusing message with missing context, plain language, and a concrete example when useful. |
+| [document-it](skills/document-it/SKILL.md) | Create or update verified project documentation and concise comments or docstrings, following existing conventions. |
 
 The review guidance covers Go, Java, Kotlin, Rust, C, TypeScript, JavaScript, Swift, Terraform, and Helm or Kubernetes. It also includes focused questions informed by Clean Code, Domain-Driven Design, Designing Data-Intensive Applications, Software Architecture: The Hard Parts, and Release It! Source links appear in the reference files.
 
@@ -21,7 +22,7 @@ The skills use Markdown and YAML files. They need no bundled executable scripts 
 In Codex, provide this repository's GitHub URL and ask:
 
 ```text
-$skill-installer Install skills/refine-it, skills/review-pr, and skills/wait-what from https://github.com/ozgen/engineering-skills
+$skill-installer Install skills/refine-it, skills/review-pr, skills/wait-what, and skills/document-it from https://github.com/ozgen/engineering-skills
 ```
 
 For a private repository, authenticate on that laptop with a GitHub account that has access. The installer will report an existing skill rather than overwrite it.
@@ -58,6 +59,12 @@ $wait-what Explain that last part with a small example.
 
 This explicitly invokes the clarification skill. It preserves the upstream explicit-only policy and works with the conversation's terms when no repository glossary exists.
 
+```text
+$document-it Update the README setup instructions to match the current code.
+```
+
+Documentation changes stay focused on the request. Source comments stay short and explain rationale, constraints, or non-obvious behavior. Longer explanations belong in project documentation when needed.
+
 ## Edit and update
 
 Edit the relevant `SKILL.md` or reference file here, commit the change, and push it. On each laptop, update the checkout and copy the changed skill folders into the installation directory after checking for local edits. Repository copies and installed copies are separate; pushing a change does not automatically update an installation.
@@ -70,4 +77,4 @@ Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code r
 
 ## Validation status
 
-All three skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending.
+All four skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending.
