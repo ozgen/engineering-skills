@@ -8,7 +8,7 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 
 | Skill | Purpose |
 | --- | --- |
-| [idea-to-prompt](skills/idea-to-prompt/SKILL.md) | Discuss an engineering idea, resolve decisions, and produce an implementation prompt and an ordered plan. |
+| [refine-it](skills/refine-it/SKILL.md) | Discuss an engineering idea, resolve decisions, and produce an implementation prompt and an ordered plan. |
 | [review-pr](skills/review-pr/SKILL.md) | Review GitHub PRs or local changes with separate defect, design, and style feedback. |
 
 The review guidance covers Go, Java, Kotlin, Rust, C, TypeScript, JavaScript, Swift, Terraform, and Helm or Kubernetes. It also includes focused questions informed by Clean Code, Domain-Driven Design, Designing Data-Intensive Applications, Software Architecture: The Hard Parts, and Release It! Source links appear in the reference files.
@@ -20,7 +20,7 @@ The skills use Markdown and YAML files. They need no bundled executable scripts 
 In Codex, provide this repository's GitHub URL and ask:
 
 ```text
-$skill-installer Install skills/idea-to-prompt and skills/review-pr from https://github.com/ozgen/engineering-skills
+$skill-installer Install skills/refine-it and skills/review-pr from https://github.com/ozgen/engineering-skills
 ```
 
 For a private repository, authenticate on that laptop with a GitHub account that has access. The installer will report an existing skill rather than overwrite it.
@@ -40,7 +40,7 @@ The skills installer installs skill directories only; it does not install these 
 ## Use
 
 ```text
-$idea-to-prompt Let's discuss a change to the order retry workflow.
+$refine-it Let's discuss a change to the order retry workflow.
 ```
 
 Discuss the requirements, then ask to finalize the implementation prompt and step-by-step plan. The skill does not start implementation.

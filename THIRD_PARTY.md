@@ -9,7 +9,7 @@ Selected guidance was adapted from pinned upstream files. This repository does n
 
 ## Included notices
 
-- [Matt Pocock notice in idea-to-prompt](skills/idea-to-prompt/licenses/mattpocock-skills-MIT.txt)
+- [Matt Pocock notice in refine-it](skills/refine-it/licenses/mattpocock-skills-MIT.txt)
 - [Matt Pocock notice in review-pr](skills/review-pr/licenses/mattpocock-skills-MIT.txt)
 - [Microsoft notice in review-pr](skills/review-pr/licenses/vscode-MIT.txt)
 

@@ -1,9 +1,9 @@
 ---
-name: idea-to-prompt
+name: refine-it
 description: Discuss an engineering idea, resolve requirements and tradeoffs, then finalize a structured implementation prompt and an ordered implementation plan. Use for refining a proposed feature, fix, or technical change before implementation.
 ---
 
-# Idea to Prompt
+# Refine It
 
 Help the user turn an engineering discussion into two deliverables: a self-contained implementation prompt and a step-by-step plan. Keep the discussion proportional to the change.
 
