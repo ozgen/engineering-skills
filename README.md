@@ -18,6 +18,8 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | [teach-it](skills/teach-it/SKILL.md) | Build understanding through short lessons, focused exercises, feedback, and an adaptive learning path. |
 | [draw-it](skills/draw-it/SKILL.md) | Draw a supplied design as an editable Excalidraw scene, using an available integration or a local `.excalidraw` file. |
 | [simplify-it](skills/simplify-it/SKILL.md) | Shorten verbose docs, comments, explanations, or requested code while preserving meaning, required detail, and behavior. |
+| [ticket-it](skills/ticket-it/SKILL.md) | Draft simple Jira or GitHub issue titles and descriptions, with acceptance criteria only when useful or requested. |
+| [eval-it](skills/eval-it/SKILL.md) | Check whether a reported issue still exists in the evaluated version, distinguishing confirmed behavior, code evidence, existing fixes, and uncertainty. |
 
 The review guidance covers Go, Java, Kotlin, Rust, C, TypeScript, JavaScript, Swift, Terraform, and Helm or Kubernetes. It also includes focused questions informed by Clean Code, Domain-Driven Design, Designing Data-Intensive Applications, Software Architecture: The Hard Parts, and Release It! Source links appear in the reference files.
 
@@ -107,6 +109,18 @@ $simplify-it Simplify the newly written docs and shorten repetitive comments.
 
 The simplification targets the requested material. It preserves required information, contracts, attribution, and code behavior. It does not interpret cleanup as permission for unrelated file deletion or architectural changes.
 
+```text
+$ticket-it Turn these notes into a simple title and description. Add acceptance criteria only if useful.
+```
+
+The ticket draft follows an existing team template when available and avoids invented priorities, labels, or assignments. It is returned in the conversation unless an actual tracker action is requested.
+
+```text
+$eval-it Evaluate issue #42 in this repository. Check whether it still exists and show the evidence.
+```
+
+Supply a GitHub issue URL or number with repository context, a Jira key with project context, or the issue text. The assessment identifies the evaluated revision and distinguishes reproduced failures, code-based support, already addressed reports, unsuccessful reproduction, and missing evidence. It does not fix or close the issue automatically.
+
 ## Edit and update
 
 Edit the relevant `SKILL.md` or reference file here, commit the change, and push it. On each laptop, update the checkout and copy the changed skill folders into the installation directory after checking for local edits. Repository copies and installed copies are separate; pushing a change does not automatically update an installation.
@@ -119,7 +133,7 @@ Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code r
 
 ## Validation status
 
-All ten skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
+All twelve skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. Behavioral trials on real user tasks are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
 
 ## License
 

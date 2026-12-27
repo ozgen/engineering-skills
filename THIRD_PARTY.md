@@ -4,7 +4,7 @@ Selected guidance was adapted from pinned upstream files. This repository does n
 
 | Source | Pinned commit | Adaptation |
 | --- | --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) | `688f28b1fffc493a91d0d92f4a41ec1a8a853194` | Dependency-aware discussion rounds from `grilling`; requirements-versus-standards review from `code-review`; test-evidence questions from `tdd`; the opening clarification instruction and invocation policy from `wait-what`; selected boundary and alternative-design questions from `codebase-design` and `DESIGN-IT-TWICE.md`; goal-oriented lessons and practice with feedback from `teach`. |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) | `688f28b1fffc493a91d0d92f4a41ec1a8a853194` | Dependency-aware discussion rounds from `grilling`; requirements-versus-standards review from `code-review`; test-evidence questions from `tdd`; the opening clarification instruction and invocation policy from `wait-what`; selected boundary and alternative-design questions from `codebase-design` and `DESIGN-IT-TWICE.md`; goal-oriented lessons and practice with feedback from `teach`; focused issue-reproduction checks from `diagnosing-bugs`. |
 | [microsoft/vscode](https://github.com/microsoft/vscode/tree/8234b3c8f7582ecdf78bc817d85df5e9ff373cab) | `8234b3c8f7582ecdf78bc817d85df5e9ff373cab` | Change-scope checks and concrete finding evidence from `.github/skills/code-review/SKILL.md`. |
 
 ## Included notices
@@ -15,6 +15,7 @@ Selected guidance was adapted from pinned upstream files. This repository does n
 - [Matt Pocock notice in wait-what](skills/wait-what/licenses/mattpocock-skills-MIT.txt)
 - [Matt Pocock notice in design-it](skills/design-it/licenses/mattpocock-skills-MIT.txt)
 - [Matt Pocock notice in teach-it](skills/teach-it/licenses/mattpocock-skills-MIT.txt)
+- [Matt Pocock notice in eval-it](skills/eval-it/licenses/mattpocock-skills-MIT.txt)
 
 ## Adaptation boundaries
 
@@ -25,6 +26,8 @@ The custom skills retain the requested workflows: discussion followed by a promp
 `design-it` adapts boundary-design questions and comparison of alternative designs into an architecture proposal workflow. It preserves project terminology and does not inherit mandatory parallel agents, speculative flexibility, or fixed alternative counts. Architecture tradeoffs and book-informed questions are local additions.
 
 `teach-it` adapts goal-oriented teaching, manageable lesson units, practice, feedback, and revisiting earlier material. It uses the conversation by default and does not inherit mandatory HTML lessons, a persistent learner workspace, community routing, or the upstream invocation configuration. `explain-it` is a custom workflow for direct plain-language explanations.
+
+`eval-it` adapts focused feedback-loop and matching-reproducer guidance from `diagnosing-bugs` for issue validation. It does not inherit mandatory hypotheses, instrumentation, implementation changes, or automatic issue updates. `ticket-it` is a custom workflow for concise titles, descriptions, and optional acceptance criteria.
 
 They do not inherit mandatory exhaustive interviews, parallel agents, tracker setup, automatic commits, or VS Code-specific instructions from upstream.
 
