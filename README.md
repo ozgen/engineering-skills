@@ -9,7 +9,8 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | Skill | Purpose |
 | --- | --- |
 | [refine-it](skills/refine-it/SKILL.md) | Discuss an engineering idea, resolve decisions, and produce an implementation prompt and an ordered plan. |
-| [review-it](skills/review-it/SKILL.md) | Review GitHub PRs or local changes with separate defect, design, and style feedback. |
+| [review-it](skills/review-it/SKILL.md) | Review GitHub PRs or local changes, including defensive programming, with separate defect, design, and style feedback. |
+| [secure-it](skills/secure-it/SKILL.md) | Apply defensive and secure coding, review application security, audit repositories, design controls, fix confirmed findings, and verify fixes. |
 | [wait-what](skills/wait-what/SKILL.md) | Re-explain a confusing message with missing context, plain language, and a concrete example when useful. |
 | [document-it](skills/document-it/SKILL.md) | Create or update verified project documentation and concise comments or docstrings, following existing conventions. |
 | [design-it](skills/design-it/SKILL.md) | Propose architecture using DDD for business domains, compare tradeoffs, and recommend a design grounded in project constraints. |
@@ -64,6 +65,32 @@ $review-it Review this GitHub PR: followed by the PR URL
 The review returns feedback in the conversation. Posting comments, changing code, approving, or merging requires a separate explicit request.
 
 When useful, the review includes paste-ready comments with verified file and line locations. Comments use concise, natural language grounded in the specific change, without canned praise or long generic explanations. Concerns without a meaningful inline location are labeled as general review comments.
+
+The review also checks defensive programming where relevant: input boundaries, error handling, authorization, security defaults, resource limits, and state mutations. It applies fail-fast and fail-secure principles to concrete scenarios and keeps the existing defect, design, and style categories. Use `secure-it` for a dedicated application security workflow.
+
+```text
+$secure-it Implement this change with defensive programming and secure defaults.
+```
+
+Invoke `secure-it` explicitly with an implementation task, review target, or prior findings. A bare invocation without that context prompts for the intended task. It supports six operating modes:
+
+| Mode | Invocation | Purpose |
+| --- | --- | --- |
+| Default | `$secure-it` with an implementation task, or `$secure-it code` | Apply defensive and secure coding to the authorized change. |
+| pr | `$secure-it pr` with a PR, branch, commit, or local diff | Review application security and suggest comments at verified locations. |
+| repo | `$secure-it repo` with a repository | Assess application security across entry points, trust boundaries, and existing controls; report coverage and findings. |
+| fix | `$secure-it fix` with selected findings | Revalidate confirmed findings and apply focused fixes with regression tests. |
+| verify | `$secure-it verify` with findings and fixes | Check whether fixes address the root cause and whether related paths or regressions remain. |
+| design | `$secure-it design` with a system or proposed change | Model threats and propose controls, tradeoffs, and verifiable acceptance criteria before implementation. |
+
+The skill applies four principles proportionately to the actual boundary and contract:
+
+- **Defensive programming:** Validate untrusted inputs and required state at the responsible boundary. Preserve invariants, handle errors explicitly, bound resource use, and keep partial failures from leaving unintended side effects.
+- **Fail-fast:** Reject invalid inputs, state, or essential configuration early at the smallest responsible boundary. Fail the affected operation and preserve useful error semantics; routine invalid requests should not crash a healthy service.
+- **Fail-secure:** Deny protected operations when identity, authorization, policy validation, or required security dependencies fail. Rejected operations must not expose protected data or cause unauthorized side effects.
+- **Secure-by-default:** Use safe defaults, least privilege, established framework controls, and security libraries. Preserve the accepted access policy and ask about missing policy instead of inventing permissions or fallback behavior.
+
+The pr, repo, verify, and design modes are observational by default. Default and fix modes authorize only scoped implementation work. Posting feedback, committing, pushing, deploying, approving, or merging requires a separate explicit request. Reports distinguish confirmed findings from suspected risks and optional hardening, and state what was actually checked. See the [security references](skills/secure-it/references/standards.md) and [THIRD_PARTY.md](THIRD_PARTY.md) for sources and scope.
 
 ```text
 $wait-what Explain that last part with a small example.
@@ -151,11 +178,11 @@ Keep global coding rules in the existing instruction files. These skills add tas
 
 ## Upstream adaptations
 
-Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code review skill. See [THIRD_PARTY.md](THIRD_PARTY.md) for pinned sources, adaptation details, and links to the license notices bundled with each installable skill.
+Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code review skill. The security workflow contains original instructions informed by OpenAI and Trail of Bits skills and public security references. See [THIRD_PARTY.md](THIRD_PARTY.md) for pinned adaptation sources, security reference links, adaptation details, and bundled license notices.
 
 ## Validation status
 
-All fourteen skills passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks. The first `eval-it` and `review-it` trial inspected gvmd PR #3274 without posting feedback; runtime verification of that PR was unavailable. Other behavioral trials are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
+All fifteen skills have passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks, including the new `secure-it` and extended `review-it`. The first `eval-it` and `review-it` trial inspected gvmd PR #3274 without posting feedback; runtime verification of that PR was unavailable. Other behavioral trials, including the new security workflows, are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
 
 ## License
 
