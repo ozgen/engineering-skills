@@ -9,6 +9,8 @@ Repository: [ozgen/engineering-skills](https://github.com/ozgen/engineering-skil
 | Skill | Purpose |
 | --- | --- |
 | [refine-it](skills/refine-it/SKILL.md) | Discuss an engineering idea, resolve decisions, and produce an implementation prompt and an ordered plan. |
+| [implement-it](skills/implement-it/SKILL.md) | Implement a feature or fix using local conventions, defensive error handling, small changes and focused tests. |
+| [takeover-it](skills/takeover-it/SKILL.md) | Verify unfinished work from a previous session, branch or PR and complete the remaining requirements. |
 | [review-it](skills/review-it/SKILL.md) | Review GitHub PRs or local changes, including defensive programming, with separate defect, design, and style feedback. |
 | [secure-it](skills/secure-it/SKILL.md) | Apply defensive and secure coding, review application security, audit repositories, design controls, fix confirmed findings, and verify fixes. |
 | [wait-what](skills/wait-what/SKILL.md) | Re-explain a confusing message with missing context, plain language, and a concrete example when useful. |
@@ -57,6 +59,18 @@ $refine-it Let's discuss a change to the order retry workflow.
 ```
 
 Discuss the requirements, then ask to finalize the implementation prompt and step-by-step plan. The skill does not start implementation.
+
+```text
+$implement-it Apply the agreed retry plan and test what happens when the retry limit is reached.
+```
+
+The skill follows nearby code and test patterns, handles failures at the responsible boundary and avoids unrelated refactoring. For bug fixes, it aims to reproduce the failure with a regression test before editing production code.
+
+```text
+$takeover-it Continue the retry change on this branch. The previous agent stopped after adding tests.
+```
+
+The skill checks the handoff against the current diff and test results, preserves existing work and finishes the missing pieces. It can use implement-it when installed. It does not automatically switch providers or transfer a private conversation between agents.
 
 ```text
 $review-it Review this GitHub PR: followed by the PR URL
@@ -178,11 +192,11 @@ Keep global coding rules in the existing instruction files. These skills add tas
 
 ## Upstream adaptations
 
-Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code review skill. The security workflow contains original instructions informed by OpenAI and Trail of Bits skills and public security references. See [THIRD_PARTY.md](THIRD_PARTY.md) for pinned adaptation sources, security reference links, adaptation details, and bundled license notices.
+The implementation and handoff workflows are original instructions inspired by [Matt Pocock’s engineering skills](https://github.com/mattpocock/skills) and [Theo’s tstack](https://github.com/t3dotgg/tstack). Selected guidance is adapted from Matt Pocock's skills and Microsoft's VS Code review skill. The security workflow contains original instructions informed by OpenAI and Trail of Bits skills and public security references. See [THIRD_PARTY.md](THIRD_PARTY.md) for pinned adaptation sources, security reference links, adaptation details, and bundled license notices.
 
 ## Validation status
 
-All fifteen skills have passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks, including the new `secure-it` and extended `review-it`. The first `eval-it` and `review-it` trial inspected gvmd PR #3274 without posting feedback; runtime verification of that PR was unavailable. Other behavioral trials, including the new security workflows, are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
+All seventeen skills have passed the bundled skill-creator structure checks, UI metadata checks, and internal reference-link checks, including `implement-it` and `takeover-it`. The first `eval-it` and `review-it` trial inspected gvmd PR #3274 without posting feedback; runtime verification of that PR was unavailable. Other behavioral trials, including the new security workflows, are still pending. The Excalidraw starter scene has structural checks; editor import and rendered layout have not been verified.
 
 ## License
 
