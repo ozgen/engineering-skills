@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement It"
+  short_description: "Make focused changes and verify behavior with tests"
+  default_prompt: "Use $implement-it to implement this change following local conventions and verify it with focused tests."
