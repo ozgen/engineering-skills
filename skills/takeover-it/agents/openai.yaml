@@ -1,0 +1,4 @@
+interface:
+  display_name: "Takeover It"
+  short_description: "Verify and continue unfinished engineering work"
+  default_prompt: "Use $takeover-it to verify this handoff and finish the remaining work."
